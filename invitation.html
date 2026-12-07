@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Lunch Invite - Mattnyl Bartolini</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --card: #ffffff;
+      --ink: #231916;
+      --muted: #6e5a53;
+      --accent: #e05a47;
+      --accent-dark: #b84130;
+      --soft: #ffe8e2;
+      --border: #f1dcd5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffeae3 0%, var(--bg) 65%);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 45px rgba(80, 35, 25, 0.08);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .details {
+      background: #fcf7f5;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .details strong {
+      color: var(--ink);
+    }
+
+    .actions {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    #yesBtn {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    #yesBtn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    #noBtn {
+      background: #efe6e3;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .response {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #eefaf2;
+      color: #1b5e34;
+      border: 1px solid #c6ebd3;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .bday-shout {
+      display: none;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      letter-spacing: 0.02em;
+      animation: popBanner 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popBanner {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(12px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: fixed;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .flower-item {
+      top: -40px;
+      animation: flowerFall linear forwards;
+    }
+
+    .balloon-item {
+      bottom: -60px;
+      animation: balloonRise ease-out forwards;
+    }
+
+    @keyframes flowerFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), calc(100vh + 80px), 0) rotate(var(--spin, 360deg)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes balloonRise {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(var(--drift, 30px), -50vh, 0) rotate(6deg) scale(1);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 30px) * -0.5), calc(-100vh - 100px), 0) rotate(-5deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <span class="badge">Birthday Edition</span>
+    <h1>Happy Birthday, Mattnyl Bartolini! 🎂</h1>
+    <p class="subtitle">
+      You're officially invited to a birthday lunch date on your special day—my treat!
+    </p>
+
+    <div class="details">
+      <div><strong>Date:</strong> Thursday, December 10</div>
+      <div><strong>Time:</strong> 11:00 AM</div>
+      <div><strong>Spot:</strong> Your favorite spot (or surprise!)</div>
+      <div><strong>Dress code:</strong> Come hungry &amp; ready to celebrate</div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button id="yesBtn" type="button">I'm In! 😋</button>
+      <button id="noBtn" type="button">Can't make it</button>
+    </div>
+
+    <div class="bday-shout" id="bdayShout">🎈 Happy Birthday! 💐</div>
+
+    <div class="response" id="response">
+      <strong>Date locked in! 🎉</strong><br />
+      Can't wait to celebrate you on December 10 at 11:00 AM!
+    </div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const response = document.getElementById("response");
+    const actions = document.getElementById("actions");
+    const bdayShout = document.getElementById("bdayShout");
+    const celebrationLayer = document.getElementById("celebrationLayer");
+
+    const flowers = ["🌸", "🌷", "🌻", "🌺", "🌼", "💐"];
+    const balloons = ["🎈", "🎈", "🎈"];
+
+    function spawnFlowers(count = 35) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = "floating-item flower-item";
+          el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+          const startLeft = Math.random() * 100;
+          const size = 20 + Math.random() * 16;
+          const duration = 2.4 + Math.random() * 2.0;
+          const drift = (Math.random() * 2 - 1) * 130;
+          const spin = (Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 360);
+
+          el.style.left = `${startLeft}vw`;
+          el.style.fontSize = `${size}px`;
+          el.style.animationDuration = `${duration}s`;
+          el.style.setProperty("--drift", `${drift}px`);
+          el.style.setProperty("--spin", `${spin}deg`);
+
+          celebrationLayer.appendChild(el);
+          el.addEventListener("animationend", () => el.remove());
+        }, i * 40);
+      }
+    }
+
+    function spawnBalloons(count = 24) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("span");
+          el.className = "floating-item balloon-item";
+          el.textContent = balloons[Math.floor(Math.random() * balloons.length)];
+
+          const startLeft = Math.random() * 94 + 3;
+          const size = 26 + Math.random() * 18;
+          const duration = 3.2 + Math.random() * 2.0;
+          const drift = (Math.random() * 2 - 1) * 90;
+
+          el.style.left = `${startLeft}vw`;
+          el.style.fontSize = `${size}px`;
+          el.style.animationDuration = `${duration}s`;
+          el.style.setProperty("--drift", `${drift}px`);
+
+          celebrationLayer.appendChild(el);
+          el.addEventListener("animationend", () => el.remove());
+        }, i * 65);
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      actions.style.display = "none";
+      bdayShout.style.display = "block";
+      response.style.display = "block";
+      spawnFlowers(35);
+      spawnBalloons(24);
+    });
+
+    function dodgeButton() {
+      const maxX = 110;
+      const maxY = 55;
+      const randX = (Math.random() * 2 - 1) * maxX;
+      const randY = (Math.random() * 2 - 1) * maxY;
+      noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+    noBtn.addEventListener("click", dodgeButton);
+  </script>
+</body>
+</html>
